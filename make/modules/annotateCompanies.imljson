@@ -1,0 +1,42 @@
+{
+  "api": {
+    "url": "/annotations",
+    "method": "POST",
+    "body": {
+      "company_id": "{{parameters.company_id}}",
+      "project_name": "{{parameters.project_name}}",
+      "project_id": "{{parameters.project_id}}",
+      "score": "{{parameters.score}}",
+      "verdict": "{{parameters.verdict}}",
+      "rationale": "{{parameters.rationale}}",
+      "agent_label": "{{ifempty(parameters.agent_label, 'make-scenario')}}",
+      "watch": "{{parameters.watch}}"
+    },
+    "response": {
+      "output": "{{body}}"
+    }
+  },
+  "parameters": [
+    { "name": "company_id", "type": "text", "label": "Dealport Company UUID", "required": true },
+    { "name": "score", "type": "uinteger", "label": "Qualification Score (0 to 100)" },
+    {
+      "name": "verdict",
+      "type": "select",
+      "label": "Qualification Verdict",
+      "options": [
+        { "label": "Priority", "value": "priority" },
+        { "label": "Qualified", "value": "qualified" },
+        { "label": "Watch", "value": "watch" },
+        { "label": "Pass", "value": "pass" }
+      ]
+    },
+    { "name": "rationale", "type": "text", "label": "Evidence-Backed Rationale" },
+    { "name": "project_name", "type": "text", "label": "Target Project Name" },
+    { "name": "project_id", "type": "text", "label": "Target Project UUID", "advanced": true },
+    { "name": "agent_label", "type": "text", "label": "Scenario / Agent Label", "default": "make-scenario", "advanced": true },
+    { "name": "watch", "type": "boolean", "label": "Enable Weekly Project Monitoring ($0.05/mo)", "default": false, "advanced": true }
+  ],
+  "interface": [
+    { "name": "data", "type": "collection", "label": "Saved Annotation Summary" }
+  ]
+}

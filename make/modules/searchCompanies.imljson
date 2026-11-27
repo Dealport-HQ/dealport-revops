@@ -1,0 +1,52 @@
+{
+  "api": {
+    "url": "/companies",
+    "method": "GET",
+    "qs": {
+      "q": "{{parameters.q}}",
+      "state": "{{upper(parameters.state)}}",
+      "naics": "{{parameters.naics}}",
+      "domain": "{{parameters.domain}}",
+      "min_revenue": "{{parameters.min_revenue}}",
+      "max_revenue": "{{parameters.max_revenue}}",
+      "min_employees": "{{parameters.min_employees}}",
+      "max_employees": "{{parameters.max_employees}}",
+      "independent": "{{if(parameters.independent, '1', null)}}",
+      "licensed": "{{if(parameters.licensed, '1', null)}}",
+      "owner_contact": "{{if(parameters.owner_contact, '1', null)}}",
+      "limit": "{{ifempty(parameters.limit, 25)}}",
+      "cursor": "{{parameters.cursor}}"
+    },
+    "response": {
+      "iterate": "{{body.data}}",
+      "output": "{{item}}"
+    }
+  },
+  "parameters": [
+    { "name": "state", "type": "text", "label": "US State (2-letter)", "help": "Example: OH, IL, TX" },
+    { "name": "naics", "type": "text", "label": "NAICS Codes (comma-separated)", "help": "Example: 238220" },
+    { "name": "q", "type": "text", "label": "Company Name Prefix" },
+    { "name": "domain", "type": "text", "label": "Website Domain" },
+    { "name": "min_employees", "type": "uinteger", "label": "Minimum Employees" },
+    { "name": "max_employees", "type": "uinteger", "label": "Maximum Employees" },
+    { "name": "min_revenue", "type": "number", "label": "Minimum Revenue (USD)" },
+    { "name": "max_revenue", "type": "number", "label": "Maximum Revenue (USD)" },
+    { "name": "independent", "type": "boolean", "label": "Independent Only", "default": true },
+    { "name": "licensed", "type": "boolean", "label": "Active State Health License", "default": false },
+    { "name": "owner_contact", "type": "boolean", "label": "Owner Contact on File", "default": false },
+    { "name": "limit", "type": "uinteger", "label": "Limit (1 to 50)", "default": 25 },
+    { "name": "cursor", "type": "text", "label": "Pagination Cursor", "advanced": true }
+  ],
+  "interface": [
+    { "name": "id", "type": "text", "label": "Dealport Company ID" },
+    { "name": "name", "type": "text", "label": "Company Name" },
+    { "name": "city", "type": "text", "label": "City" },
+    { "name": "state", "type": "text", "label": "State" },
+    { "name": "website", "type": "text", "label": "Website" },
+    { "name": "phone", "type": "text", "label": "Company Phone" },
+    { "name": "naics", "type": "array", "label": "NAICS Codes" },
+    { "name": "revenue", "type": "collection", "label": "Revenue Fact" },
+    { "name": "employees", "type": "collection", "label": "Employees Fact" },
+    { "name": "owner", "type": "collection", "label": "Primary Owner Summary" }
+  ]
+}

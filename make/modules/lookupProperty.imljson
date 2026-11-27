@@ -1,0 +1,39 @@
+{
+  "api": {
+    "url": "/properties/lookup",
+    "method": "POST",
+    "body": {
+      "address": "{{parameters.address}}",
+      "city": "{{parameters.city}}",
+      "state": "{{upper(parameters.state)}}",
+      "zip": "{{parameters.zip}}",
+      "apn": "{{parameters.apn}}",
+      "bbl": "{{parameters.bbl}}",
+      "include_permits": "{{parameters.include_permits}}"
+    },
+    "response": {
+      "output": "{{body}}"
+    }
+  },
+  "parameters": [
+    { "name": "address", "type": "text", "label": "US Street Address", "help": "Required unless a 10-digit NYC BBL is supplied." },
+    { "name": "city", "type": "text", "label": "City" },
+    { "name": "state", "type": "text", "label": "US State (2-letter)" },
+    { "name": "zip", "type": "text", "label": "ZIP Code" },
+    { "name": "apn", "type": "text", "label": "County Assessor Parcel Number (APN)", "advanced": true },
+    { "name": "bbl", "type": "text", "label": "10-Digit NYC BBL", "advanced": true },
+    { "name": "include_permits", "type": "boolean", "label": "Include Permit History", "default": false }
+  ],
+  "interface": [
+    { "name": "found", "type": "boolean", "label": "Parcel Found" },
+    { "name": "parcel_key", "type": "text", "label": "Parcel Key" },
+    { "name": "address", "type": "text", "label": "Normalized Street Address" },
+    { "name": "owner_name", "type": "text", "label": "Deed Owner of Record" },
+    { "name": "owner_is_entity", "type": "boolean", "label": "Deed Owner Is Corporate Entity / LLC" },
+    { "name": "mailing_address", "type": "text", "label": "Tax Mailing Address" },
+    { "name": "apn", "type": "text", "label": "APN" },
+    { "name": "sources", "type": "array", "label": "County & Public Citations" },
+    { "name": "cost_usd", "type": "number", "label": "Cost (USD)" },
+    { "name": "remaining_balance_usd", "type": "number", "label": "Remaining Balance (USD)" }
+  ]
+}

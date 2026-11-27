@@ -1,0 +1,30 @@
+{
+  "name": "Dealport - Step 4A: Verified Human Company Owner ($0.09 hit / $0.00 miss)",
+  "description": "Resolves the human principal behind a matched Dealport company Record and verifies direct mobile/direct phones and work/personal emails. Charges $0.09 strictly on a verified contact hit ($0.00 on miss or 30-day repeat). Runs only when prior email and phone columns are empty.",
+  "rate_hit_usd": 0.09,
+  "rate_miss_usd": 0,
+  "method": "POST",
+  "url": "https://app.dealport.com/api/v1/owners",
+  "headers": {
+    "Authorization": "Bearer {{clay.secret.DEALPORT_API_KEY}}",
+    "Content-Type": "application/json",
+    "Accept": "application/json"
+  },
+  "body": {
+    "company_id": "{{dealport_company_id}}",
+    "person": "{{target_person_name}}"
+  },
+  "conditional_run_formula": "!!{{dealport_company_id}} && !{{existing_owner_email}} && !{{existing_owner_phone}}",
+  "output_mappings": {
+    "owner_name": "person.name",
+    "owner_role": "person.role",
+    "owner_linkedin_url": "person.linkedin_url",
+    "owner_phone": "phone",
+    "owner_email": "email",
+    "owner_phones": "phones",
+    "owner_emails": "emails",
+    "owner_primary_source_url": "sources[0].url",
+    "record_url": "record_url",
+    "cost_usd": "cost_usd"
+  }
+}

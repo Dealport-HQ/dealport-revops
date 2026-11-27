@@ -1,0 +1,38 @@
+{
+  "name": "Dealport - Step 4B: Unmask LLC or Property Holding Entity Owner ($0.09 hit / $0.00 miss)",
+  "description": "Pierces US LLCs, registered agents, law/CPA firms, and parent holding entities from a deed owner or property address to return the human Managing Member's verified direct phone and email. Charges $0.09 strictly on a verified contact hit ($0.00 on miss, identity-only match, or 30-day repeat).",
+  "rate_hit_usd": 0.09,
+  "rate_miss_usd": 0,
+  "method": "POST",
+  "url": "https://app.dealport.com/api/v1/owners/resolve",
+  "headers": {
+    "Authorization": "Bearer {{clay.secret.DEALPORT_API_KEY}}",
+    "Content-Type": "application/json",
+    "Accept": "application/json"
+  },
+  "body": {
+    "llc_name": "{{deed_owner_name}}",
+    "state": "{{state}}",
+    "city": "{{city}}",
+    "mailing_address": "{{deed_mailing_address}}",
+    "care_of": "{{deed_care_of}}",
+    "property_address": "{{street_address}}",
+    "company_id": "{{dealport_company_id}}",
+    "person": "{{target_person_name}}"
+  },
+  "conditional_run_formula": "!{{existing_owner_email}} && !{{existing_owner_phone}} && !{{owner_email}} && !{{owner_phone}} && (!!{{deed_owner_name}} || !!{{street_address}})",
+  "output_mappings": {
+    "found_owner": "found_owner",
+    "unmasked_person_name": "person.name",
+    "unmasked_person_role": "person.role",
+    "unmasked_person_linkedin_url": "person.linkedin_url",
+    "unmasked_resolution_path": "person.resolution_path",
+    "unmasked_phone": "phone",
+    "unmasked_phone_kind": "phone_kind",
+    "unmasked_email": "email",
+    "linked_company_id": "entity.linked_company_id",
+    "linked_company_name": "entity.linked_company_name",
+    "primary_source_url": "sources[0].url",
+    "cost_usd": "cost_usd"
+  }
+}

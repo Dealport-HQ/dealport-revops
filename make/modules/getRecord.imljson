@@ -1,0 +1,23 @@
+{
+  "api": {
+    "url": "/records/{{encodeURL(parameters.recordId)}}",
+    "method": "GET",
+    "response": {
+      "output": "{{body}}"
+    }
+  },
+  "parameters": [
+    {
+      "name": "recordId",
+      "type": "text",
+      "label": "Dealport Company UUID or 10-Digit NYC BBL",
+      "required": true
+    }
+  ],
+  "interface": [
+    { "name": "data", "type": "collection", "label": "Cited Record Data" },
+    { "name": "cost_usd", "type": "number", "label": "Cost (USD)" },
+    { "name": "remaining_balance_usd", "type": "number", "label": "Remaining Balance (USD)" },
+    { "name": "record_url", "type": "url", "label": "Dealport Record URL" }
+  ]
+}

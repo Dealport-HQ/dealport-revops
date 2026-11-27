@@ -1,0 +1,41 @@
+{
+  "api": {
+    "url": "/companies/preview",
+    "method": "POST",
+    "body": {
+      "q": "{{parameters.q}}",
+      "state": "{{upper(parameters.state)}}",
+      "naics": "{{if(empty(parameters.naics), null, split(parameters.naics, ','))}}",
+      "min_revenue": "{{parameters.min_revenue}}",
+      "max_revenue": "{{parameters.max_revenue}}",
+      "min_employees": "{{parameters.min_employees}}",
+      "max_employees": "{{parameters.max_employees}}",
+      "independent": "{{parameters.independent}}",
+      "licensed": "{{parameters.licensed}}",
+      "owner_contact": "{{parameters.owner_contact}}"
+    },
+    "response": {
+      "output": "{{body}}"
+    }
+  },
+  "parameters": [
+    { "name": "state", "type": "text", "label": "US State (2-letter)", "help": "Example: OH, TX, FL" },
+    { "name": "naics", "type": "text", "label": "NAICS Codes (comma-separated)", "help": "Example: 238220,332710" },
+    { "name": "q", "type": "text", "label": "Company Name Prefix" },
+    { "name": "min_employees", "type": "uinteger", "label": "Minimum Employees" },
+    { "name": "max_employees", "type": "uinteger", "label": "Maximum Employees" },
+    { "name": "min_revenue", "type": "number", "label": "Minimum Annual Revenue (USD)" },
+    { "name": "max_revenue", "type": "number", "label": "Maximum Annual Revenue (USD)" },
+    { "name": "independent", "type": "boolean", "label": "Independent Privately Held Only", "default": true },
+    { "name": "licensed", "type": "boolean", "label": "Active State Health License Required", "default": false },
+    { "name": "owner_contact", "type": "boolean", "label": "Owner Phone or Email on File", "default": false }
+  ],
+  "interface": [
+    { "name": "matching_count", "type": "uinteger", "label": "Matching Companies" },
+    { "name": "matching_count_more", "type": "boolean", "label": "More Than Count Ceiling" },
+    { "name": "sample", "type": "array", "label": "Sample Companies (up to 5)" },
+    { "name": "cost_usd", "type": "number", "label": "Cost (USD)" },
+    { "name": "remaining_balance_usd", "type": "number", "label": "Remaining Balance (USD)" },
+    { "name": "board_url", "type": "url", "label": "Dealport Search URL" }
+  ]
+}

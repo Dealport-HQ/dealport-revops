@@ -1,0 +1,20 @@
+{
+  "name": "zapier-dealport",
+  "version": "0.1.5",
+  "description": "Official Dealport Zapier Platform CLI integration for 28M+ US private companies, commercial properties, cited Records, Projects, and verified human owners.",
+  "type": "commonjs",
+  "main": "index.js",
+  "license": "MIT",
+  "homepage": "https://dealport.com/docs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dealport-HQ/dealport-revops.git",
+    "directory": "zapier"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {
+    "zapier-platform-core": "15.12.0"
+  }
+}

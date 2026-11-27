@@ -1,0 +1,39 @@
+{
+  "api": {
+    "url": "/companies/match",
+    "method": "POST",
+    "body": {
+      "items": "{{parameters.items}}",
+      "csv": "{{parameters.csv}}",
+      "project_name": "{{parameters.project_name}}",
+      "project_id": "{{parameters.project_id}}",
+      "watch": "{{parameters.watch}}"
+    },
+    "response": {
+      "output": "{{body}}"
+    }
+  },
+  "parameters": [
+    {
+      "name": "items",
+      "type": "array",
+      "label": "Company Rows (1 to 250)",
+      "spec": [
+        { "name": "external_id", "type": "text", "label": "External / CRM ID" },
+        { "name": "name", "type": "text", "label": "Company Name" },
+        { "name": "domain", "type": "text", "label": "Website Domain" },
+        { "name": "city", "type": "text", "label": "City" },
+        { "name": "state", "type": "text", "label": "State (2-letter)" }
+      ]
+    },
+    { "name": "csv", "type": "text", "label": "Raw CSV Text (Optional Alternative)", "advanced": true },
+    { "name": "project_name", "type": "text", "label": "Target Project Name", "advanced": true },
+    { "name": "project_id", "type": "text", "label": "Target Project UUID", "advanced": true },
+    { "name": "watch", "type": "boolean", "label": "Enable Weekly Project Monitoring ($0.05/mo each)", "default": false, "advanced": true }
+  ],
+  "interface": [
+    { "name": "data", "type": "collection", "label": "Match Summary & Results" },
+    { "name": "cost_usd", "type": "number", "label": "Cost (USD)" },
+    { "name": "remaining_balance_usd", "type": "number", "label": "Remaining Balance (USD)" }
+  ]
+}

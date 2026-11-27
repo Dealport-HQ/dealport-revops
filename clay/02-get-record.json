@@ -1,0 +1,29 @@
+{
+  "name": "Dealport - Step 2: Open Cited Company or NYC Building Record ($0.01; 30d repeat $0.00)",
+  "description": "Opens a complete cited Dealport company Record (UUID) or NYC commercial building Record (10-digit BBL) with primary public-filing facts (`filed`, `observed`, or `estimate`), principals, identifiers, and source URLs.",
+  "rate_usd": 0.01,
+  "repeat_30d_usd": 0,
+  "method": "GET",
+  "url": "https://app.dealport.com/api/v1/records/{{dealport_record_id}}",
+  "headers": {
+    "Authorization": "Bearer {{clay.secret.DEALPORT_API_KEY}}",
+    "Accept": "application/json"
+  },
+  "conditional_run_formula": "!!{{dealport_record_id}}",
+  "output_mappings": {
+    "record_id": "data.id",
+    "record_kind": "data.kind",
+    "record_name": "data.name",
+    "record_summary": "data.summary",
+    "record_website": "data.website",
+    "record_phone": "data.phone",
+    "record_facts": "data.facts",
+    "record_people": "data.people",
+    "record_primary_owner_name": "data.people[0].name",
+    "record_primary_owner_role": "data.people[0].role",
+    "record_primary_source_name": "data.sources[0].name",
+    "record_primary_source_url": "data.sources[0].url",
+    "record_url": "record_url",
+    "cost_usd": "cost_usd"
+  }
+}

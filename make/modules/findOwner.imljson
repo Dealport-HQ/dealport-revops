@@ -1,0 +1,41 @@
+{
+  "api": {
+    "url": "{{if(empty(parameters.company_id), '/owners/resolve', '/owners')}}",
+    "method": "POST",
+    "body": {
+      "company_id": "{{parameters.company_id}}",
+      "person": "{{parameters.person}}",
+      "llc_name": "{{parameters.llc_name}}",
+      "property_address": "{{parameters.property_address}}",
+      "state": "{{upper(parameters.state)}}",
+      "city": "{{parameters.city}}",
+      "mailing_address": "{{parameters.mailing_address}}",
+      "care_of": "{{parameters.care_of}}"
+    },
+    "response": {
+      "output": "{{body}}"
+    }
+  },
+  "parameters": [
+    { "name": "company_id", "type": "text", "label": "Dealport Company UUID", "help": "Supply company_id for a matched company, or leave blank and supply llc_name / property_address to unmask an LLC." },
+    { "name": "person", "type": "text", "label": "Specific Principal Name (Optional)" },
+    { "name": "llc_name", "type": "text", "label": "US LLC or Entity Name to Unmask (Optional)" },
+    { "name": "property_address", "type": "text", "label": "Property Street Address to Unmask (Optional)" },
+    { "name": "city", "type": "text", "label": "City", "advanced": true },
+    { "name": "state", "type": "text", "label": "State (2-letter)", "advanced": true },
+    { "name": "mailing_address", "type": "text", "label": "Deed Mailing Address", "advanced": true },
+    { "name": "care_of", "type": "text", "label": "Deed Care-Of Name", "advanced": true }
+  ],
+  "interface": [
+    { "name": "company", "type": "collection", "label": "Company" },
+    { "name": "person", "type": "collection", "label": "Resolved Principal" },
+    { "name": "phone", "type": "text", "label": "Primary Direct Phone" },
+    { "name": "email", "type": "email", "label": "Primary Verified Email" },
+    { "name": "phones", "type": "array", "label": "All Verified Phones" },
+    { "name": "emails", "type": "array", "label": "All Verified Emails" },
+    { "name": "sources", "type": "array", "label": "Public Filing Citations" },
+    { "name": "cost_usd", "type": "number", "label": "Cost (USD)" },
+    { "name": "remaining_balance_usd", "type": "number", "label": "Remaining Balance (USD)" },
+    { "name": "record_url", "type": "url", "label": "Dealport Record URL" }
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "name": "Dealport - Step 3: 50-State Property & Deed Lookup ($0.03/parcel; $0.00 miss or 30d repeat)",
+  "description": "Resolves US commercial and industrial parcels across all 50 states (160M+ parcels), returning deed owner of record, LLC flag, tax mailing address, APN, parcel attributes, and county citations.",
+  "rate_usd": 0.03,
+  "miss_or_repeat_30d_usd": 0,
+  "method": "POST",
+  "url": "https://app.dealport.com/api/v1/properties/lookup",
+  "headers": {
+    "Authorization": "Bearer {{clay.secret.DEALPORT_API_KEY}}",
+    "Content-Type": "application/json",
+    "Accept": "application/json"
+  },
+  "body": {
+    "address": "{{street_address}}",
+    "city": "{{city}}",
+    "state": "{{state}}",
+    "zip": "{{zip}}",
+    "apn": "{{apn}}",
+    "bbl": "{{bbl}}",
+    "include_permits": false
+  },
+  "conditional_run_formula": "!!{{street_address}} || !!{{bbl}}",
+  "output_mappings": {
+    "parcel_found": "found",
+    "parcel_key": "parcel_key",
+    "deed_owner_name": "owner_name",
+    "deed_owner_secondary": "owner2",
+    "deed_owner_is_entity": "owner_is_entity",
+    "deed_care_of": "care_of",
+    "deed_mailing_address": "mailing_address",
+    "parcel_apn": "apn",
+    "parcel_county": "county",
+    "parcel_primary_source_url": "sources[0].url",
+    "cost_usd": "cost_usd"
+  }
+}

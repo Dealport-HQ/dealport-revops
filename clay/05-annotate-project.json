@@ -1,0 +1,30 @@
+{
+  "name": "Dealport - Step 5: Save Qualification Score & Verdict to Project ($0.00)",
+  "description": "Writes a 0-100 rubric score, qualification verdict (`priority`, `qualified`, `watch`, or `pass`), rationale, and scalar custom fields back into a Dealport Project for $0.00 (`watch: false` by default).",
+  "rate_usd": 0,
+  "method": "POST",
+  "url": "https://app.dealport.com/api/v1/annotations",
+  "headers": {
+    "Authorization": "Bearer {{clay.secret.DEALPORT_API_KEY}}",
+    "Content-Type": "application/json",
+    "Accept": "application/json"
+  },
+  "body": {
+    "company_id": "{{dealport_company_id}}",
+    "project_name": "{{dealport_project_name}}",
+    "score": "{{clay_fit_score}}",
+    "verdict": "{{clay_verdict}}",
+    "rationale": "{{clay_rationale}}",
+    "agent_label": "clay-http-enrichment",
+    "watch": false,
+    "custom_fields": {
+      "clay_row_id": "{{row_id}}",
+      "crm_owner": "{{account_owner}}"
+    }
+  },
+  "conditional_run_formula": "!!{{dealport_company_id}} && {{clay_fit_score}} !== null && {{clay_fit_score}} !== ''",
+  "output_mappings": {
+    "updated_count": "data.updated_count",
+    "dealport_project_board_url": "data.board_url"
+  }
+}

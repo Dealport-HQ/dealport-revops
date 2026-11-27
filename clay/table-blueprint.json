@@ -1,0 +1,62 @@
+{
+  "schema_version": "1.0.0",
+  "title": "Dealport V4 Clay Origination & Enrichment Table Blueprint",
+  "base_url": "https://app.dealport.com/api/v1",
+  "secret_name": "DEALPORT_API_KEY",
+  "input_columns": [
+    { "key": "row_id", "type": "text", "description": "CRM or external account identifier" },
+    { "key": "company_name", "type": "text", "description": "Account or business name" },
+    { "key": "company_domain", "type": "url", "description": "Company website domain" },
+    { "key": "street_address", "type": "text", "description": "Optional US street address for commercial property lookup" },
+    { "key": "city", "type": "text", "description": "City" },
+    { "key": "state", "type": "text", "description": "Two-letter US state code" },
+    { "key": "zip", "type": "text", "description": "5-digit ZIP code" },
+    { "key": "bbl", "type": "text", "description": "Optional 10-digit NYC BBL" },
+    { "key": "existing_owner_email", "type": "email", "description": "Existing verified email in CRM or prior Clay column" },
+    { "key": "existing_owner_phone", "type": "phone", "description": "Existing verified direct phone in CRM or prior Clay column" }
+  ],
+  "enrichment_steps": [
+    {
+      "step": 1,
+      "template": "01-match-company.json",
+      "endpoint": "POST /api/v1/companies/match",
+      "rate_usd": 0,
+      "run_if": "!!{{company_domain}} || !!{{company_name}}"
+    },
+    {
+      "step": 2,
+      "template": "02-get-record.json",
+      "endpoint": "GET /api/v1/records/{{dealport_record_id}}",
+      "rate_usd": 0.01,
+      "run_if": "!!{{dealport_record_id}}"
+    },
+    {
+      "step": 3,
+      "template": "03-lookup-property.json",
+      "endpoint": "POST /api/v1/properties/lookup",
+      "rate_usd": 0.03,
+      "run_if": "!!{{street_address}} || !!{{bbl}}"
+    },
+    {
+      "step": 4,
+      "template": "04a-find-company-owner.json",
+      "endpoint": "POST /api/v1/owners",
+      "rate_usd": 0.09,
+      "run_if": "!!{{dealport_company_id}} && !{{existing_owner_email}} && !{{existing_owner_phone}}"
+    },
+    {
+      "step": 5,
+      "template": "04b-resolve-llc-owner.json",
+      "endpoint": "POST /api/v1/owners/resolve",
+      "rate_usd": 0.09,
+      "run_if": "!{{existing_owner_email}} && !{{existing_owner_phone}} && !{{owner_email}} && !{{owner_phone}} && (!!{{deed_owner_name}} || !!{{street_address}})"
+    },
+    {
+      "step": 6,
+      "template": "05-annotate-project.json",
+      "endpoint": "POST /api/v1/annotations",
+      "rate_usd": 0,
+      "run_if": "!!{{dealport_company_id}} && {{clay_fit_score}} !== null && {{clay_fit_score}} !== ''"
+    }
+  ]
+}

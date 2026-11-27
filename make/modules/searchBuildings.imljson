@@ -1,0 +1,75 @@
+{
+  "api": {
+    "url": "/buildings",
+    "method": "GET",
+    "qs": {
+      "borough": "{{upper(parameters.borough)}}",
+      "min_units": "{{parameters.min_units}}",
+      "q": "{{parameters.q}}",
+      "loan_due_by": "{{parameters.loan_due_by}}",
+      "loan_holder": "{{parameters.loan_holder}}",
+      "signal": "{{parameters.signal}}",
+      "limit": "{{ifempty(parameters.limit, 25)}}",
+      "cursor": "{{parameters.cursor}}"
+    },
+    "response": {
+      "iterate": "{{body.data}}",
+      "output": "{{item}}"
+    }
+  },
+  "parameters": [
+    {
+      "name": "borough",
+      "type": "select",
+      "label": "NYC Borough",
+      "required": true,
+      "options": [
+        { "label": "Manhattan (MN)", "value": "MN" },
+        { "label": "Brooklyn (BK)", "value": "BK" },
+        { "label": "Queens (QN)", "value": "QN" },
+        { "label": "Bronx (BX)", "value": "BX" },
+        { "label": "Staten Island (SI)", "value": "SI" }
+      ]
+    },
+    { "name": "min_units", "type": "uinteger", "label": "Minimum Residential Units", "default": 10 },
+    { "name": "q", "type": "text", "label": "Address or Owner Query" },
+    { "name": "loan_due_by", "type": "uinteger", "label": "Estimated Loan Maturity Ceiling Year" },
+    {
+      "name": "loan_holder",
+      "type": "select",
+      "label": "Mortgage Holder Category",
+      "options": [
+        { "label": "Agency (Fannie / Freddie)", "value": "agency" },
+        { "label": "CMBS", "value": "cmbs" },
+        { "label": "Bank", "value": "bank" }
+      ]
+    },
+    {
+      "name": "signal",
+      "type": "select",
+      "label": "Distress or Regulatory Signal",
+      "options": [
+        { "label": "Rent Stabilized", "value": "rent_stabilized" },
+        { "label": "DOB Penalties", "value": "dob_penalties" },
+        { "label": "Housing Court", "value": "housing_court" },
+        { "label": "Tax Lien", "value": "tax_lien" },
+        { "label": "Local Law 97 (LL97)", "value": "ll97" },
+        { "label": "Section 8 Expiring", "value": "section8_expiring" },
+        { "label": "Tax Abatement / LIHTC Ending", "value": "tax_credit_ending" },
+        { "label": "Failing Inspection", "value": "failing_inspection" }
+      ]
+    },
+    { "name": "limit", "type": "uinteger", "label": "Limit (1 to 50)", "default": 25 },
+    { "name": "cursor", "type": "text", "label": "Pagination Cursor", "advanced": true }
+  ],
+  "interface": [
+    { "name": "bbl", "type": "text", "label": "10-Digit NYC BBL" },
+    { "name": "borough", "type": "text", "label": "Borough" },
+    { "name": "address", "type": "text", "label": "Building Address" },
+    { "name": "owner_of_record", "type": "text", "label": "Owner of Record" },
+    { "name": "residential_units", "type": "uinteger", "label": "Residential Units" },
+    { "name": "building_class", "type": "text", "label": "Building Class" },
+    { "name": "year_built", "type": "uinteger", "label": "Year Built" },
+    { "name": "loan", "type": "collection", "label": "Current Mortgage Summary" }
+  ]
+}

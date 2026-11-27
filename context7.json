@@ -1,0 +1,13 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Dealport RevOps Pack",
+  "description": "Official Dealport RevOps integrations and HTTP templates for Clay, Google Sheets, Airtable, Make.com, and Zapier across 28M+ US private companies, commercial properties, and verified human owners.",
+  "folders": [],
+  "excludeFolders": ["test"],
+  "excludeFiles": ["LICENSE"],
+  "rules": [
+    "Always match domains and company names for $0.00 via POST /api/v1/companies/match or size markets via POST /api/v1/companies/preview ($0.00) before running paid owner or Record steps.",
+    "Never hardcode dp_live_ API keys inside spreadsheet cells or public templates; store keys in user properties, Make connections, or Zapier authentication."
+  ],
+  "previousVersions": []
+}

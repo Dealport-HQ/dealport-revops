@@ -1,0 +1,35 @@
+{
+  "name": "dealport-revops",
+  "version": "0.1.5",
+  "description": "Official Dealport RevOps integrations and templates for Clay, Google Sheets, Airtable, Make.com, and Zapier.",
+  "license": "MIT",
+  "author": "Dealport <support@dealport.com>",
+  "homepage": "https://dealport.com/docs",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Dealport-HQ/dealport-revops.git"
+  },
+  "bugs": {
+    "url": "https://github.com/Dealport-HQ/dealport-revops/issues"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "keywords": [
+    "dealport",
+    "revops",
+    "clay",
+    "google-sheets",
+    "apps-script",
+    "airtable",
+    "make",
+    "zapier",
+    "smb",
+    "commercial-real-estate",
+    "m-and-a",
+    "origination"
+  ],
+  "scripts": {
+    "test": "node --test test/revops.test.mjs"
+  }
+}

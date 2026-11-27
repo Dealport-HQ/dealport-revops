@@ -1,0 +1,77 @@
+{
+  "name": "dealport",
+  "label": "Dealport",
+  "version": "0.1.5",
+  "description": "The SMB knowledge layer for agents and humans: 28M+ US private companies, commercial properties, cited Records, Projects, and verified human owners.",
+  "theme": "#1D4ED8",
+  "language": "en",
+  "countries": ["us"],
+  "base": "./base.imljson",
+  "connection": "./connection.imljson",
+  "modules": [
+    {
+      "name": "previewCompanies",
+      "label": "Preview Company Market ($0.00)",
+      "description": "Size a US company buy-box for $0.00 and inspect up to 5 sample companies before opening paid Records.",
+      "type": "action",
+      "connection": "dealport",
+      "definition": "./modules/previewCompanies.imljson"
+    },
+    {
+      "name": "searchCompanies",
+      "label": "Search Companies ($0.01/Record)",
+      "description": "Search 28M+ US private companies by state, NAICS, headcount, revenue, license, or independence ($0.01/Record; $0.00 repeat within 30 days).",
+      "type": "search",
+      "connection": "dealport",
+      "definition": "./modules/searchCompanies.imljson"
+    },
+    {
+      "name": "searchBuildings",
+      "label": "Search NYC Buildings ($0.01/Record)",
+      "description": "Search NYC commercial and multifamily buildings by borough, unit count, loan maturity year, lender category, and distress signals ($0.01/Record).",
+      "type": "search",
+      "connection": "dealport",
+      "definition": "./modules/searchBuildings.imljson"
+    },
+    {
+      "name": "lookupProperty",
+      "label": "Lookup US Property & Deed ($0.03/Parcel)",
+      "description": "50-state US parcel and deed owner lookup across 160M+ parcels ($0.03 per parcel; $0.00 on miss or 30-day repeat).",
+      "type": "action",
+      "connection": "dealport",
+      "definition": "./modules/lookupProperty.imljson"
+    },
+    {
+      "name": "getRecord",
+      "label": "Get Cited Record ($0.01)",
+      "description": "Open a cited Dealport company Record (UUID) or NYC building Record (10-digit BBL) with primary public-filing citations ($0.01; $0.00 repeat within 30 days).",
+      "type": "action",
+      "connection": "dealport",
+      "definition": "./modules/getRecord.imljson"
+    },
+    {
+      "name": "matchCompanies",
+      "label": "Match Companies ($0.00)",
+      "description": "Match 1 to 250 company names and domains against 28M+ US private companies for $0.00.",
+      "type": "action",
+      "connection": "dealport",
+      "definition": "./modules/matchCompanies.imljson"
+    },
+    {
+      "name": "findOwner",
+      "label": "Find Verified Owner ($0.09 Hit / $0.00 Miss)",
+      "description": "Resolve the verified human principal (or unmask a US LLC / property entity) with direct phones and emails ($0.09 on verified hit; $0.00 on miss).",
+      "type": "action",
+      "connection": "dealport",
+      "definition": "./modules/findOwner.imljson"
+    },
+    {
+      "name": "annotateCompanies",
+      "label": "Save Score to Project ($0.00)",
+      "description": "Save a 0-100 qualification score, verdict, rationale, and custom fields into a Dealport Project for $0.00.",
+      "type": "action",
+      "connection": "dealport",
+      "definition": "./modules/annotateCompanies.imljson"
+    }
+  ]
+}

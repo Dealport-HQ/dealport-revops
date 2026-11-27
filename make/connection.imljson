@@ -1,0 +1,44 @@
+{
+  "api": {
+    "url": "{{ifempty(parameters.baseUrl, 'https://app.dealport.com')}}/api/v1/balance",
+    "method": "GET",
+    "headers": {
+      "Authorization": "Bearer {{parameters.apiKey}}",
+      "Accept": "application/json",
+      "User-Agent": "dealport-make/0.1.5"
+    },
+    "response": {
+      "uid": "{{body.data.billing_url}}",
+      "metadata": {
+        "type": "text",
+        "value": "Available USD: ${{body.data.available_usd}}"
+      },
+      "error": {
+        "message": "[{{statusCode}}] {{ifempty(body.message, 'Invalid or revoked Dealport API key.')}}"
+      }
+    },
+    "log": {
+      "sanitize": [
+        "request.headers.authorization",
+        "parameters.apiKey"
+      ]
+    }
+  },
+  "parameters": [
+    {
+      "name": "apiKey",
+      "type": "password",
+      "label": "Workspace API Key (dp_live_...)",
+      "help": "Create a scoped workspace API key at https://app.dealport.com/connect?tab=keys ($5.00 free starting USD balance).",
+      "required": true
+    },
+    {
+      "name": "baseUrl",
+      "type": "url",
+      "label": "Base URL",
+      "default": "https://app.dealport.com",
+      "advanced": true,
+      "required": false
+    }
+  ]
+}
